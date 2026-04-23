@@ -1,0 +1,195 @@
+@import url('https://rsms.me/inter/inter.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MeterFlow Design System v3 — enterprise-grade.
+   Reference: Linear, Stripe Dashboard, Datadog, Vercel, Snowsight.
+   Restrained neutral palette. Single brand accent. No decorative gradients. */
+
+@layer base {
+  :root {
+    /* ---------- LIGHT MODE — neutral graphite, off-white surfaces ---------- */
+    --background: 0 0% 99%;            /* near-white, no color cast */
+    --foreground: 220 10% 12%;         /* near-black graphite */
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 10% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 10% 12%;
+
+    /* Brand — restrained corporate cobalt, used sparingly */
+    --primary: 222 70% 44%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 222 70% 44%;        /* same as primary — no glow */
+
+    --secondary: 220 13% 95%;
+    --secondary-foreground: 220 10% 14%;
+
+    --muted: 220 13% 96%;
+    --muted-foreground: 220 8% 42%;
+
+    --accent: 220 13% 95%;
+    --accent-foreground: 220 10% 14%;
+
+    --destructive: 0 65% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 55% 32%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 32 88% 42%;
+    --warning-foreground: 0 0% 100%;
+
+    --info: 210 75% 42%;
+    --info-foreground: 0 0% 100%;
+
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 222 70% 44%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar — light mode: stays near-white for cohesion (Linear/Vercel style) */
+    --sidebar-background: 0 0% 99%;
+    --sidebar-foreground: 220 8% 38%;
+    --sidebar-primary: 222 70% 44%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 13% 94%;
+    --sidebar-accent-foreground: 220 10% 12%;
+    --sidebar-border: 220 13% 90%;
+    --sidebar-ring: 222 70% 44%;
+
+    /* Effects — flat. No gradients, no glow. */
+    --shadow-card: 0 1px 0 hsl(220 13% 90% / 0.6), 0 1px 2px hsl(220 10% 12% / 0.04);
+    --shadow-elev: 0 4px 12px -2px hsl(220 10% 12% / 0.08), 0 2px 4px hsl(220 10% 12% / 0.04);
+    --shadow-glow: 0 1px 0 hsl(220 13% 90% / 0.6), 0 1px 2px hsl(220 10% 12% / 0.04);
+
+    --transition-base: 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .dark {
+    /* ---------- DARK MODE — true graphite, no blue cast ---------- */
+    --background: 220 10% 8%;          /* near-black, neutral */
+    --foreground: 220 10% 95%;
+
+    --card: 220 10% 11%;
+    --card-foreground: 220 10% 95%;
+
+    --popover: 220 10% 11%;
+    --popover-foreground: 220 10% 95%;
+
+    /* Brand — slightly brighter for dark surfaces, still restrained */
+    --primary: 218 85% 62%;
+    --primary-foreground: 220 15% 8%;
+    --primary-glow: 218 85% 62%;
+
+    --secondary: 220 8% 16%;
+    --secondary-foreground: 220 10% 95%;
+
+    --muted: 220 8% 14%;
+    --muted-foreground: 220 8% 65%;
+
+    --accent: 220 8% 18%;
+    --accent-foreground: 220 10% 95%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 55% 48%;
+    --success-foreground: 220 15% 8%;
+
+    --warning: 36 90% 56%;
+    --warning-foreground: 220 15% 8%;
+
+    --info: 210 80% 58%;
+    --info-foreground: 220 15% 8%;
+
+    --border: 220 8% 18%;
+    --input: 220 8% 18%;
+    --ring: 218 85% 62%;
+
+    --sidebar-background: 220 10% 7%;
+    --sidebar-foreground: 220 8% 62%;
+    --sidebar-primary: 218 85% 62%;
+    --sidebar-primary-foreground: 220 15% 8%;
+    --sidebar-accent: 220 8% 14%;
+    --sidebar-accent-foreground: 220 10% 95%;
+    --sidebar-border: 220 8% 14%;
+    --sidebar-ring: 218 85% 62%;
+
+    --shadow-card: 0 1px 0 hsl(0 0% 0% / 0.4), 0 1px 2px hsl(0 0% 0% / 0.3);
+    --shadow-elev: 0 8px 24px -8px hsl(0 0% 0% / 0.5), 0 2px 4px hsl(0 0% 0% / 0.3);
+    --shadow-glow: 0 1px 0 hsl(0 0% 0% / 0.4), 0 1px 2px hsl(0 0% 0% / 0.3);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'SF Pro Text', sans-serif;
+    font-feature-settings: 'cv02','cv03','cv04','cv11','ss01';
+    font-variant-ligatures: common-ligatures contextual;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @supports (font-variation-settings: normal) {
+    html { font-family: 'Inter var', 'Inter', ui-sans-serif, system-ui, sans-serif; }
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-size: 13.5px;
+    line-height: 1.5;
+    letter-spacing: -0.003em;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.014em;
+    line-height: 1.25;
+    color: hsl(var(--foreground));
+  }
+  h1 { letter-spacing: -0.022em; font-weight: 600; }
+  h2 { letter-spacing: -0.018em; }
+
+  .tabular-nums, table, .mono, [class*="text-"][class*="font-mono"] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection { background: hsl(var(--primary) / 0.22); color: hsl(var(--foreground)); }
+}
+
+@layer components {
+  /* Kept for backwards compat but reduced to flat solid color — no actual gradient/glow */
+  .gradient-brand { background: hsl(var(--primary)); }
+  .gradient-surface { background: hsl(var(--card)); }
+  .gradient-hero { background: hsl(var(--background)); }
+  .glow-bg { background: transparent; }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .shadow-elev { box-shadow: var(--shadow-elev); }
+  .shadow-glow { box-shadow: var(--shadow-card); }
+
+  /* Solid foreground — replaces text-gradient, no rainbow effect */
+  .text-gradient {
+    color: hsl(var(--foreground));
+  }
+
+  .mono { font-family: 'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace; font-feature-settings: 'zero','ss02'; font-size: 0.92em; }
+
+  /* Subtle dotted grid — much lower contrast than before */
+  .grid-bg {
+    background-image: radial-gradient(hsl(var(--border) / 0.7) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  /* Small uppercase eyebrow — used widely in enterprise UI */
+  .eyebrow {
+    @apply text-[11px] uppercase tracking-[0.12em] font-semibold text-muted-foreground;
+  }
+}
